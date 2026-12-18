@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Management System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css?v=5">
+
+    <!-- Registration Button Styling -->
+    <style>
+        .register-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0 15px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .register-divider::before,
+        .register-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .register-btn {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #16a34a;
+            border-radius: 8px;
+            background: #16a34a;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .register-btn:hover {
+            background: #15803d;
+        }
+
+        .register-note {
+            margin-top: 10px;
+            color: #64748b;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================================= -->
+    <!-- HEADER -->
+    <!-- ================================= -->
+
+    <header class="main-header">
+
+        <div class="header-content">
+
+            <div>
+                <h1>Employee Management System</h1>
+                <p>Cloud-Based Employee Portal</p>
+            </div>
+
+            <span class="cloud-label">AWS CLOUD</span>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <!-- ================================= -->
+        <!-- LOGIN SECTION -->
+        <!-- ================================= -->
+
+        <section class="login-box" id="loginSection">
+
+            <div class="login-icon">EMS</div>
+
+            <h2>Welcome Back</h2>
+
+            <p class="subtitle">
+                Login to your account
+            </p>
+
+
+            <!-- EMAIL -->
+
+            <label for="email">
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                autocomplete="username">
+
+
+            <!-- PASSWORD -->
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password">
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button
+                type="button"
+                class="primary-btn"
+                onclick="login()">
+
+                Login
+
+            </button>
+
+
+            <p id="message"></p>
+
+
+            <!-- REGISTRATION DIVIDER -->
+
+            <div class="register-divider">
+
+                <span>New to Employee Portal?</span>
+
+            </div>
+
+
+            <!-- EMPLOYEE REGISTRATION BUTTON -->
+
+            <button
+                type="button"
+                id="employeeRegisterButton"
+                class="register-btn"
+                onclick="register()">
+
+                Register as Employee
+
+            </button>
+
+
+            <p class="register-note">
+                Create your employee account here.
+            </p>
+
+        </section>
+
+
+
+        <!-- ================================= -->
+        <!-- EMPLOYEE DASHBOARD -->
+        <!-- ================================= -->
+
+        <section id="dashboardSection" style="display:none;">
+
+            <div class="dashboard-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        EMPLOYEE PORTAL
+                    </span>
+
+                    <h2>Employee Dashboard</h2>
+
+                    <p>
+                        Manage your profile, documents and leave requests.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMPLOYEE DASHBOARD CARDS -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- PROFILE -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">01</div>
+
+                    <h3>My Profile</h3>
+
+                    <p>
+                        View your employee details.
+                    </p>
+
+                    <button onclick="viewProfile()">
+                        View Profile
+                    </button>
+
+                </div>
+
+
+
+                <!-- RESUME -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">02</div>
+
+                    <h3>Upload Resume</h3>
+
+                    <p>
+                        Upload your resume securely.
+                    </p>
+
+                    <input
+                        type="file"
+                        id="resumeFile"
+                        accept=".pdf,.doc,.docx">
+
+                    <button onclick="uploadResume()">
+                        Upload Resume
+                    </button>
+
+                </div>
+
+
+
+                <!-- APPLY LEAVE -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">03</div>
+
+                    <h3>Apply Leave</h3>
+
+                    <p>
+                        Submit a new leave request.
+                    </p>
+
+                    <button onclick="showLeaveForm()">
+                        Apply Leave
+                    </button>
+
+                </div>
+
+
+
+                <!-- LEAVE HISTORY -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">04</div>
+
+                    <h3>Leave History</h3>
+
+                    <p>
+                        Track your previous leave requests.
+                    </p>
+
+                    <button onclick="viewLeaveHistory()">
+                        View History
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- EMPLOYEE CONTENT -->
+
+            <div
+                id="dashboardContent"
+                class="content-panel">
+            </div>
+
+
+            <!-- EMPLOYEE LOGOUT -->
+
+            <button
+                class="logout-btn"
+                onclick="logout()">
+
+                Logout
+
+            </button>
+
+        </section>
+
+
+
+        <!-- ================================= -->
+        <!-- MANAGER DASHBOARD -->
+        <!-- ================================= -->
+
+        <section id="managerSection" style="display:none;">
+
+            <div class="dashboard-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        MANAGEMENT PORTAL
+                    </span>
+
+                    <h2>Manager Dashboard</h2>
+
+                    <p>
+                        Manage your profile and employee leave requests.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MANAGER DASHBOARD CARDS -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- MANAGER PROFILE -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">01</div>
+
+                    <h3>My Profile</h3>
+
+                    <p>
+                        View your manager details and account information.
+                    </p>
+
+                    <button onclick="viewManagerProfile()">
+                        View Profile
+                    </button>
+
+                </div>
+
+
+
+                <!-- MANAGER LEAVE REQUESTS -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">02</div>
+
+                    <h3>Leave Requests</h3>
+
+                    <p>
+                        View, approve or reject employee leave applications.
+                    </p>
+
+                    <button onclick="viewManagerLeaves()">
+                        View Leave Requests
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- MANAGER CONTENT -->
+
+            <div
+                id="managerContent"
+                class="content-panel">
+            </div>
+
+
+            <!-- MANAGER LOGOUT -->
+
+            <button
+                class="logout-btn"
+                onclick="logout()">
+
+                Logout
+
+            </button>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ================================= -->
+    <!-- FOOTER -->
+    <!-- ================================= -->
+
+    <footer>
+
+        <p>
+            Employee Management System | Powered by AWS
+        </p>
+
+    </footer>
+
+
+
+    <!-- ================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================= -->
+
+    <script src="app.js?v=5"></script>
+
+</body>
+
+</html>
